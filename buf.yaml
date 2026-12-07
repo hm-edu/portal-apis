@@ -1,0 +1,14 @@
+version: v2
+lint:
+  use:
+    - BASIC
+  except:
+    # The protos predate the buf conventions; changing the packages or the
+    # field names would break the wire and JSON compatibility.
+    - DIRECTORY_SAME_PACKAGE
+    - PACKAGE_DIRECTORY_MATCH
+    - PACKAGE_LOWER_SNAKE_CASE
+    - FILE_LOWER_SNAKE_CASE
+breaking:
+  use:
+    - WIRE_JSON

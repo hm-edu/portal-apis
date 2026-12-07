@@ -1,0 +1,18 @@
+# Generates the Go messages and the Connect (https://connectrpc.com) handlers
+# and clients. Run "go generate ./...".
+version: v2
+plugins:
+  - local: ["go", "run", "google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12"]
+    out: .
+    opt:
+      - paths=source_relative
+  - local: ["go", "run", "connectrpc.com/connect/v2/cmd/protoc-gen-connect-go@v2.0.2"]
+    out: .
+    opt:
+      - paths=source_relative
+      # The package of the messages is named portal_apis; without the
+      # overrides the Connect code would end up in "portal_apisconnect".
+      - Mdns.proto=github.com/hm-edu/portal-apis;portalapis
+      - Mdomain.proto=github.com/hm-edu/portal-apis;portalapis
+      - Meab-mgmt.proto=github.com/hm-edu/portal-apis;portalapis
+      - Mpki.proto=github.com/hm-edu/portal-apis;portalapis
